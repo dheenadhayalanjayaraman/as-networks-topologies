@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AS Level Computer Science: LAN, WAN & Topologies</title>
+<style>
+  :root{
+    --slate-900:#0f172a;--slate-800:#1e293b;--slate-700:#334155;--slate-600:#475569;--slate-500:#64748b;--slate-200:#e2e8f0;--blue-600:#2563eb;--blue-400:#60a5fa;--rose-600:#e11d48;--emerald-600:#059669;--amber-500:#f59e0b;--bg:#f8fafc;--card:#ffffff;
+  }
+  html,body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:linear-gradient(135deg,#f8fafc,#ffffff);color:var(--slate-800);} 
+  .container{max-width:1100px;margin:24px auto;padding:0 16px} 
+  h1{font-size:28px;margin:0 0 4px;color:var(--slate-900)}
+  h2{font-size:16px;margin:4px 0 16px;color:var(--slate-700);font-weight:600}
+  .muted{color:var(--slate-600);margin:4px 0 16px}
+  .card{background:var(--card);border:1px solid var(--slate-200);border-radius:16px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+  .card h3{margin:0 0 8px;color:var(--slate-800)}
+  .p16{padding:16px}
+  .grid{display:grid;gap:16px}
+  @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}.grid-4{grid-template-columns:3fr 1fr}}
+  .tabs{display:flex;gap:8px;margin:8px 0 0}
+  .tab{padding:8px 12px;border:1px solid var(--slate-200);border-radius:999px;background:#fff;cursor:pointer}
+  .tab.active{background:var(--blue-600);color:#fff;border-color:var(--blue-600)}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--slate-200);background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer}
+  .btn.primary{background:var(--blue-600);color:#fff;border-color:var(--blue-600)}
+  .btn.ghost{background:transparent}
+  .badge{display:inline-block;background:#eef2ff;color:#374151;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #e5e7eb}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--slate-600);font-size:14px;margin-top:8px}
+  .legend .dot{width:10px;height:10px;border-radius:999px;display:inline-block;margin-right:6px}
+  .list{padding-left:20px;margin:0}
+  .list li{margin:4px 0}
+  .option{border:1px solid var(--slate-200);border-radius:12px;padding:8px;cursor:pointer}
+  .option.active{background:#ffe4e6;border-color:#fecdd3;color:#be123c}
+  .status{font-size:13px;color:#334155}
+  .footer{color:#64748b;font-size:12px;margin:18px 0}
+  .subdefs{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{background:#fff;border:1px solid var(--slate-200);border-radius:999px;padding:6px 10px;font-size:13px;color:var(--slate-700)}
+  /* canvas */
+  .canvas{position:relative;background:#fff;border-radius:16px;border:1px solid var(--slate-200);overflow:hidden}
+  svg{display:block}
+  .packet{position:absolute;width:12px;height:12px;border-radius:999px;background:var(--amber-500);box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .8s ease-in-out, opacity .2s}
+  .edge{stroke:#ccd5e0;stroke-width:3}
+  .edge.failed{stroke:#fca5a5;stroke-dasharray:6;stroke-width:4}
+  .edge.active{stroke:var(--blue-400);stroke-width:4}
+  .node{stroke:#334155;stroke-width:1.5}
+  .label{fill:#475569;font-size:11px;text-anchor:middle}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AS Level Computer Science: LAN, WAN & Topologies</h1>
+      <h2>Topologies in one line each:</h2>
+      <div class="subdefs">
+        <span class="pill"><b>Point‑to‑Point:</b> a direct cable between two devices.</span>
+        <span class="pill"><b>Bus:</b> many devices share a single backbone cable.</span>
+        <span class="pill"><b>Star:</b> all devices connect to a central hub/switch.</span>
+        <span class="pill"><b>Mesh:</b> devices interconnect with multiple paths for redundancy.</span>
+        <span class="pill"><b>Hybrid:</b> a mix of two or more topology designs.</span>
+      </div>
+      <p class="muted">Interactive, animated guide. Click <b>Send Packet</b>, try failures, and use the quick quiz.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab active" data-tab="lanwan" aria-selected="true">LAN vs WAN</button>
+      <button class="tab" data-tab="topo" aria-selected="false">Topologies</button>
+    </div>
+
+    <section id="tab-lanwan" class="tabpanel" role="tabpanel" aria-labelledby="LAN vs WAN">
+      <div class="grid grid-2" style="margin-top:12px">
+        <div class="card p16">
+          <h3>LAN (Local Area Network) — easy definition</h3>
+          <ul class="list">
+            <li>A network in a small area (classroom, home, office)</li>
+            <li>Owned and managed by one organization</li>
+            <li>Usually fast and low latency</li>
+            <li>Examples: school lab, office floor</li>
+          </ul>
+        </div>
+        <div class="card p16">
+          <h3>WAN (Wide Area Network) — easy definition</h3>
+          <ul class="list">
+            <li>Covers large areas (cities, countries)</li>
+            <li>Often uses public networks or telecom links</li>
+            <li>Higher latency than LAN; connects many LANs</li>
+            <li>Example: the Internet, company branches connected together</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:12px">
+        <div class="card p16">
+          <h3 style="display:flex;justify-content:space-between;align-items:center">Interactive LAN <span class="badge status" id="status-lan">Ready</span></h3>
+          <div class="controls" style="display:flex;gap:8px;margin:6px 0 10px">
+            <button class="btn primary" data-send="lan">▶ Send Packet</button>
+            <button class="btn" data-rand="lan">🔀 Random Route</button>
+            <button class="btn ghost" data-reset="lan">↻ Reset</button>
+          </div>
+          <div class="canvas" id="canvas-lan" style="width:720px;height:420px"></div>
+          <div class="legend">
+            <span><span class="dot" style="background:#2563eb"></span>Computer/Device</span>
+            <span><span class="dot" style="background:#14b8a6"></span>Switch/Hub</span>
+            <span><span class="dot" style="background:#22c55e"></span>Router</span>
+            <span><span class="dot" style="background:#a78bfa"></span>Internet/Cloud</span>
+            <span><span class="dot" style="background:#f59e0b"></span>Data Packet</span>
+          </div>
+        </div>
+        <div class="card p16">
+          <h3 style="display:flex;justify-content:space-between;align-items:center">Interactive WAN <span class="badge status" id="status-wan">Ready</span></h3>
+          <div class="controls" style="display:flex;gap:8px;margin:6px 0 10px">
+            <button class="btn primary" data-send="wan">▶ Send Packet</button>
+            <button class="btn" data-rand="wan">🔀 Random Route</button>
+            <button class="btn ghost" data-reset="wan">↻ Reset</button>
+          </div>
+          <div class="canvas" id="canvas-wan" style="width:720px;height:420px"></div>
+          <div class="legend">
+            <span><span class="dot" style="background:#2563eb"></span>Computer/Device</span>
+            <span><span class="dot" style="background:#14b8a6"></span>Switch/Hub</span>
+            <span><span class="dot" style="background:#22c55e"></span>Router</span>
+            <span><span class="dot" style="background:#a78bfa"></span>Internet/Cloud</span>
+            <span><span class="dot" style="background:#f59e0b"></span>Data Packet</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-topo" class="tabpanel" role="tabpanel" hidden>
+      <div class="card p16">
+        <h3>Choose a topology</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+          <button class="tab" data-choose="point">Point-to-Point</button>
+          <button class="tab active" data-choose="star">Star</button>
+          <button class="tab" data-choose="bus">Bus</button>
+          <button class="tab" data-choose="mesh">Mesh</button>
+          <button class="tab" data-choose="hybrid">Hybrid</button>
+        </div>
+      </div>
+
+      <div class="card p16" style="margin-top:12px">
+        <h3 style="display:flex;justify-content:space-between;align-items:center">Interactive Topology <span class="badge status" id="status-topo">Ready</span></h3>
+        <div class="controls" style="display:flex;gap:8px;margin:6px 0 10px">
+          <button class="btn primary" data-send="topo">▶ Send Packet</button>
+          <button class="btn" data-rand="topo">🔀 Random Route</button>
+          <button class="btn ghost" data-reset="topo">↻ Reset</button>
+        </div>
+        <div class="grid grid-4">
+          <div>
+            <div class="canvas" id="canvas-topo" style="width:720px;height:420px"></div>
+            <div class="legend">
+              <span><span class="dot" style="background:#2563eb"></span>Computer/Device</span>
+              <span><span class="dot" style="background:#0ea5e9"></span>Hub</span>
+              <span><span class="dot" style="background:#14b8a6"></span>Switch</span>
+              <span><span class="dot" style="background:#22c55e"></span>Router</span>
+              <span><span class="dot" style="background:#a78bfa"></span>Internet/Cloud</span>
+              <span><span class="dot" style="background:#f59e0b"></span>Data Packet</span>
+            </div>
+          </div>
+          <div>
+            <div class="card p16" style="margin:0 0 12px">
+              <h3 style="margin:0 0 8px;display:flex;gap:6px;align-items:center">Try a failure</h3>
+              <div id="failures" class="col" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+            <div class="card p16">
+              <h3 style="margin:0 0 8px;display:flex;gap:6px;align-items:center">Pros & Cons</h3>
+              <div id="proscons" style="font-size:14px;color:var(--slate-700)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p16" style="margin-top:12px">
+        <h3>Quick Check (3 Questions)</h3>
+        <div id="quiz"></div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn primary" id="quiz-submit">Submit</button>
+          <button class="btn ghost" id="quiz-reset">Reset</button>
+        </div>
+        <div id="quiz-score" style="margin-top:8px;font-weight:600"></div>
+      </div>
+    </section>
+
+    <div class="footer">Tip: Demonstrate how packets find paths and what happens when links fail. Pause and ask students to explain what they saw.</div>
+  </div>
+
+<script>
+(function(){
+  const COLORS = { edge:'#ccd5e0', edgeFailed:'#fca5a5', packet:'#f59e0b', node:'#2563eb', hub:'#0ea5e9', switch:'#14b8a6', router:'#22c55e', cloud:'#a78bfa' };
+  const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min; const byId=id=>document.getElementById(id);
+
+  // Tabs switching
+  const tabBtns = Array.from(document.querySelectorAll('.tabs .tab'));
+  const panels = { lanwan: byId('tab-lanwan'), topo: byId('tab-topo') };
+  tabBtns.forEach(btn=>{ btn.addEventListener('click',()=>{ tabBtns.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); const which=btn.dataset.tab; if(!which) return; Object.entries(panels).forEach(([k,el])=>{ el.hidden=(k!==which); }); }); });
+
+  // Topology generator
+  function makeTopology(kind){
+    const W=720,H=420; const nodes=[],edges=[]; const N=(id,x,y,kind)=>nodes.push({id,x,y,kind}); const E=(a,b,id)=>edges.push({a,b,id:id||`${a}-${b}`});
+    if(kind==='point'){ N('A',160,H/2,'device'); N('B',W-160,H/2,'device'); E('A','B','A-B'); }
+    else if(kind==='bus'){ const y=H/2; const xs=[100,220,340,460,580]; xs.forEach((x,i)=>N(String.fromCharCode(65+i),x,y,'device')); for(let i=0;i<xs.length-1;i++) E(String.fromCharCode(65+i),String.fromCharCode(66+i)); }
+    else if(kind==='star'){ const cx=W/2,cy=H/2; N('Hub',cx,cy,'hub'); [['A',cx-220,cy-100],['B',cx+220,cy-120],['C',cx-240,cy+100],['D',cx+200,cy+120],['E',cx,cy-160]].forEach(([id,x,y])=>{N(id,x,y,'device');E('Hub',id,`Hub-${id}`)}); }
+    else if(kind==='mesh'){ const cx=W/2,cy=H/2,r=150,ids=['A','B','C','D','E','F']; ids.forEach((id,i)=>{N(id,cx+r*Math.cos(2*Math.PI*i/ids.length),cy+r*Math.sin(2*Math.PI*i/ids.length),'device');}); for(let i=0;i<ids.length;i++){const a=ids[i],b=ids[(i+1)%ids.length];E(a,b,`${a}-${b}`);} E('A','D','A-D');E('B','E','B-E');E('C','F','C-F'); }
+    else if(kind==='hybrid'){ const cx=W/2,cy=H/2; N('Hub-L',cx-220,cy,'switch'); N('Hub-R',cx+220,cy,'switch'); N('R1',cx-60,cy,'router'); N('R2',cx+60,cy,'router'); [['A1',-120,-80],['A2',-120,80],['A3',0,-140]].forEach(([id,dx,dy])=>{N(id,(cx-220)+dx,cy+dy,'device');E('Hub-L',id,`Hub-L-${id}`)}); [['B1',120,-80],['B2',120,80],['B3',0,140]].forEach(([id,dx,dy])=>{N(id,(cx+220)+dx,cy+dy,'device');E('Hub-R',id,`Hub-R-${id}`)}); E('Hub-L','R1','Hub-L-R1');E('R1','R2','R1-R2');E('R2','Hub-R','R2-Hub-R'); }
+    else if(kind==='lan'){ const cx=W/2,cy=H/2; N('Switch',cx,cy,'switch'); [['PC-1',-220,-80],['PC-2',-220,80],['PC-3',220,-80],['PC-4',220,80],['Printer',0,-150]].forEach(([id,dx,dy])=>{N(id,cx+dx,cy+dy,'device');E('Switch',id,`Switch-${id}`)}); }
+    else if(kind==='wan'){ N('Internet',W/2,80,'cloud'); N('R-A',160,160,'router'); N('R-B',W/2,160,'router'); N('R-C',W-160,160,'router'); N('SW-A',160,280,'switch'); N('SW-B',W/2,280,'switch'); N('SW-C',W-160,280,'switch'); N('A1',100,360,'device'); N('A2',220,360,'device'); N('B1',W/2-60,360,'device'); N('B2',W/2+60,360,'device'); N('C1',W-220,360,'device'); N('C2',W-100,360,'device'); E('Internet','R-A');E('Internet','R-B');E('Internet','R-C'); E('R-A','SW-A');E('R-B','SW-B');E('R-C','SW-C'); E('SW-A','A1');E('SW-A','A2');E('SW-B','B1');E('SW-B','B2');E('SW-C','C1');E('SW-C','C2'); }
+    return {nodes,edges,size:{W:720,H:420}};
+  }
+
+  function buildAdj(nodes,edges,failedNodes,failedEdges){ const adj=new Map(); nodes.forEach(n=>{ if(!failedNodes.has(n.id)) adj.set(n.id,new Set()); }); edges.forEach(e=>{ const id=e.id||`${e.a}-${e.b}`; if(failedEdges.has(id)) return; if(!adj.has(e.a)||!adj.has(e.b)) return; adj.get(e.a).add(e.b); adj.get(e.b).add(e.a); }); return adj; }
+  function shortestPath(adj,start,goal){ if(!adj.has(start)||!adj.has(goal)) return null; const q=[start],vis=new Set([start]),parent=new Map([[start,null]]); while(q.length){ const u=q.shift(); if(u===goal) break; for(const v of adj.get(u)||[]){ if(!vis.has(v)){ vis.add(v); parent.set(v,u); q.push(v); } } } if(!parent.has(goal)) return null; const path=[]; let cur=goal; while(cur){ path.push(cur); cur=parent.get(cur); } return path.reverse(); }
+  const colorFor=k=>k==='hub'?COLORS.hub:k==='switch'?COLORS.switch:k==='router'?COLORS.router:k==='cloud'?COLORS.cloud:COLORS.node;
+
+  function Simulator(rootId, kind){
+    const root=byId(rootId); const {nodes,edges,size}=makeTopology(kind); let failedNodes=new Set(), failedEdges=new Set(); let activePath=null, packet=null; let statusEl=document.querySelector(`#status-${rootId.split('-')[1]||'topo'}`);
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('width',size.W); svg.setAttribute('height',size.H); root.innerHTML=''; root.appendChild(svg);
+    const edgeEls=edges.map(e=>{ const a=nodes.find(n=>n.id===e.a), b=nodes.find(n=>n.id===e.b); const line=document.createElementNS('http://www.w3.org/2000/svg','line'); line.setAttribute('x1',a.x); line.setAttribute('y1',a.y); line.setAttribute('x2',b.x); line.setAttribute('y2',b.y); line.setAttribute('class','edge'); line.dataset.id=e.id||`${e.a}-${e.b}`; svg.appendChild(line); return line; });
+    nodes.forEach(n=>{ const r=n.kind==='hub'||n.kind==='switch'?16:n.kind==='router'?14:n.kind==='cloud'?18:10; const g=document.createElementNS('http://www.w3.org/2000/svg','g'); const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx',n.x); c.setAttribute('cy',n.y); c.setAttribute('r',r); c.setAttribute('fill',colorFor(n.kind)); c.setAttribute('class','node'); const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',n.x); t.setAttribute('y',n.y + r + 14); t.setAttribute('class','label'); t.textContent=n.id; g.appendChild(c); g.appendChild(t); svg.appendChild(g);});
+    const setStatus=t=>{ if(statusEl) statusEl.textContent=t; };
+    const clearHi=()=>edgeEls.forEach(el=>el.classList.remove('active'));
+    const markFailures=()=>{ edgeEls.forEach(el=>{ const id=el.dataset.id; if(failedEdges.has(id)) el.classList.add('failed'); else el.classList.remove('failed'); }); };
+    function pickEndpoints(){ const candidates=nodes.filter(n=>n.kind!=='cloud'); let s=candidates[rand(0,candidates.length-1)].id; let t=candidates[rand(0,candidates.length-1)].id; while(t===s) t=candidates[rand(0,candidates.length-1)].id; return [s,t]; }
+    const getNode=id=>nodes.find(n=>n.id===id);
+    async function animateAlong(path){ if(!path||path.length<2) return; activePath=path; clearHi(); for(let i=0;i<path.length-1;i++){ const a=path[i], b=path[i+1]; const id1=`${a}-${b}`, id2=`${b}-${a}`; const el=edgeEls.find(e=>e.dataset.id===id1||e.dataset.id===id2); if(el) el.classList.add('active'); } if(!packet){ packet=document.createElement('div'); packet.className='packet'; root.appendChild(packet);} const start=getNode(path[0]); packet.style.transform=`translate(${start.x-6}px, ${start.y-6}px)`; packet.style.opacity='1'; for(let i=0;i<path.length-1;i++){ const a=getNode(path[i]), b=getNode(path[i+1]); await new Promise(res=>{ requestAnimationFrame(()=>{ packet.style.transform=`translate(${b.x-6}px, ${b.y-6}px)`; }); setTimeout(res, 860); }); } }
+    function send(){ setStatus('Finding path…'); const [s,t]=pickEndpoints(); const adj=buildAdj(nodes,edges,failedNodes,failedEdges); const path=shortestPath(adj,s,t); if(!path){ setStatus('No path available (network broken)'); if(packet) packet.style.opacity='0'; clearHi(); return;} setStatus(`Sending packet: ${s} → ${t}`); animateAlong(path).then(()=> setStatus(`Delivered: ${s} → ${t}`)); }
+    function reset(){ failedEdges=new Set(); failedNodes=new Set(); clearHi(); markFailures(); setStatus('Ready'); if(packet) packet.style.opacity='0'; }
+    function getFailureOptions(){ if(kind==='point') return [{id:'A-B',label:'Cut the cable A-B',type:'edge'}]; if(kind==='bus') return [{id:edgeEls[1]?.dataset.id||'B-C',label:'Break the backbone (middle)',type:'edge'}]; if(kind==='star') return [{id:'Hub',label:'Fail the hub/switch',type:'node'}]; if(kind==='mesh') return [{id:edgeEls[0]?.dataset.id||'A-B',label:'Remove one link',type:'edge'}]; if(kind==='hybrid') return [{id:'R1-R2',label:'Break backbone between routers',type:'edge'},{id:'Hub-L',label:'Left switch fails',type:'node'}]; return []; }
+    function renderFailures(container){ container.innerHTML=''; getFailureOptions().forEach(opt=>{ const btn=document.createElement('button'); btn.className='option'; btn.textContent=opt.label; btn.addEventListener('click',()=>{ if(opt.type==='edge'){ if(failedEdges.has(opt.id)) failedEdges.delete(opt.id); else failedEdges.add(opt.id);} if(opt.type==='node'){ if(failedNodes.has(opt.id)) failedNodes.delete(opt.id); else failedNodes.add(opt.id);} btn.classList.toggle('active'); clearHi(); markFailures(); setStatus('Ready'); if(packet) packet.style.opacity='0'; }); container.appendChild(btn); }); }
+    markFailures();
+    return { send, reset, renderFailures };
+  }
+
+  const PROSCONS={ point:{pros:['Very simple','Cheap','Easy to set up for 2 devices'],cons:['Only two devices','No expansion','If cable fails, no connection']}, bus:{pros:['Easy to add devices','Less cable than star'],cons:['Backbone is a single point of failure','Performance drops with traffic','Collisions in shared medium']}, star:{pros:['Easy to manage','Fast (dedicated links)','Easy to add/remove devices'],cons:['Hub/Switch failure breaks the network','More cable length overall']}, mesh:{pros:['High reliability (many paths)','Great fault tolerance'],cons:['Expensive/complex cabling','Harder to manage']}, hybrid:{pros:['Flexible','Scales well by combining designs'],cons:['Design can be complex','Cost depends on components']}};
+  function renderProsCons(kind){ const pc=PROSCONS[kind]||{pros:[],cons:[]}; const wrap=document.getElementById('proscons'); wrap.innerHTML=`<div style="display:grid;gap:8px;grid-template-columns:1fr 1fr"><div style="border:1px solid #e2e8f0;border-radius:12px;padding:8px"><div style="color:#047857;font-weight:600;margin-bottom:6px">✔ Pros</div><ul class="list">${pc.pros.map(p=>`<li>${p}</li>`).join('')}</ul></div><div style="border:1px solid #e2e8f0;border-radius:12px;padding:8px"><div style="color:#be123c;font-weight:600;margin-bottom:6px">⚠ Cons</div><ul class="list">${pc.cons.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>`; }
+
+  const QUESTIONS=[{q:'Which topology has a single central device that everything connects to?',choices:['Bus','Star','Mesh'],ans:1,explain:'Star topology uses a hub/switch in the center.'},{q:'In a bus topology, the main risk is…',choices:['Too many routers','Backbone cable failure','Cloud outage'],ans:1,explain:'If the single backbone fails, the network stops working.'},{q:'Which topology usually provides the best fault tolerance?',choices:['Point-to-point','Mesh','Star'],ans:1,explain:'Mesh has multiple paths, so it keeps working even if one link fails.'}];
+  function renderQuiz(){ const qwrap=document.getElementById('quiz'); qwrap.innerHTML=''; QUESTIONS.forEach((qq,i)=>{ const card=document.createElement('div'); card.className='card p16'; card.style.margin='8px 0'; const title=document.createElement('div'); title.style.fontWeight='600'; title.textContent=`Q${i+1}. ${qq.q}`; card.appendChild(title); qq.choices.forEach((c,j)=>{ const label=document.createElement('label'); label.className='option'; label.style.display='flex'; label.style.alignItems='center'; label.style.gap='8px'; label.style.marginTop='8px'; const input=document.createElement('input'); input.type='radio'; input.name=`q${i}`; input.value=String(j); label.appendChild(input); const span=document.createElement('span'); span.textContent=c; label.appendChild(span); card.appendChild(label); }); const feedback=document.createElement('div'); feedback.className='muted'; feedback.style.marginTop='6px'; feedback.dataset.fb=String(i); card.appendChild(feedback); qwrap.appendChild(card); }); document.getElementById('quiz-submit').onclick=()=>{ let score=0; QUESTIONS.forEach((qq,i)=>{ const chosen=(document.querySelector(`input[name="q${i}"]:checked`)||{}).value; const fb=document.querySelector(`[data-fb="${i}"]`); if(chosen==null){ fb.textContent='Select an answer.'; fb.style.color='#e11d48'; return;} if(Number(chosen)===qq.ans){ score++; fb.textContent='Correct!'; fb.style.color='#059669'; } else { fb.textContent='Not quite. '+qq.explain; fb.style.color='#e11d48'; } }); document.getElementById('quiz-score').textContent=`Your score: ${score}/${QUESTIONS.length}`; }; document.getElementById('quiz-reset').onclick=()=>{ renderQuiz(); document.getElementById('quiz-score').textContent=''; }; }
+
+  const simLAN=Simulator('canvas-lan','lan');
+  const simWAN=Simulator('canvas-wan','wan');
+  let currentTopo='star'; const topoCanvasId='canvas-topo'; let simTopo=Simulator(topoCanvasId,currentTopo); renderProsCons(currentTopo); simTopo.renderFailures(document.getElementById('failures'));
+
+  document.querySelectorAll('[data-send]').forEach(btn=>btn.addEventListener('click',()=>{ const which=btn.getAttribute('data-send'); if(which==='lan') simLAN.send(); else if(which==='wan') simWAN.send(); else simTopo.send(); }));
+  document.querySelectorAll('[data-rand]').forEach(btn=>btn.addEventListener('click',()=>{ const which=btn.getAttribute('data-rand'); if(which==='lan') simLAN.send(); else if(which==='wan') simWAN.send(); else simTopo.send(); }));
+  document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{ const which=btn.getAttribute('data-reset'); if(which==='lan') simLAN.reset(); else if(which==='wan') simWAN.reset(); else simTopo.reset(); }));
+
+  document.querySelectorAll('[data-choose]').forEach(btn=>btn.addEventListener('click',()=>{ document.querySelectorAll('[data-choose]').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentTopo=btn.getAttribute('data-choose'); simTopo=Simulator(topoCanvasId,currentTopo); renderProsCons(currentTopo); simTopo.renderFailures(document.getElementById('failures')); document.getElementById('status-topo').textContent='Ready'; }));
+
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
